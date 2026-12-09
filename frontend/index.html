@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetClinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-testid="app-title">🐾 PetClinic</div>
+    <nav>
+      <a href="#" id="nav-owners" data-testid="nav-owners" class="nav-link active">Owners</a>
+      <a href="#" id="nav-vets" data-testid="nav-vets" class="nav-link">Veterinarians</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Owners list -->
+    <section id="view-owners" class="view">
+      <div class="toolbar">
+        <input id="owner-search" data-testid="owner-search" type="text" placeholder="Search by last name…" />
+        <button id="btn-search" data-testid="btn-search">Search</button>
+        <button id="btn-add-owner" data-testid="btn-add-owner" class="primary">Add Owner</button>
+      </div>
+      <table id="owners-table" data-testid="owners-table">
+        <thead>
+          <tr><th>Name</th><th>Address</th><th>City</th><th>Telephone</th><th>Pets</th><th></th></tr>
+        </thead>
+        <tbody id="owners-tbody"></tbody>
+      </table>
+      <p id="owners-empty" class="empty hidden" data-testid="owners-empty">No owners found.</p>
+    </section>
+
+    <!-- Vets -->
+    <section id="view-vets" class="view hidden">
+      <h1>Veterinarians</h1>
+      <table id="vets-table" data-testid="vets-table">
+        <thead><tr><th>Name</th><th>Specialties</th></tr></thead>
+        <tbody id="vets-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Add/Edit owner form -->
+    <section id="view-owner-form" class="view hidden">
+      <h1 id="owner-form-title" data-testid="owner-form-title">Add Owner</h1>
+      <form id="owner-form" data-testid="owner-form" class="form">
+        <input type="hidden" id="owner-id" />
+        <label>First name <input id="f-firstName" data-testid="input-firstName" required /></label>
+        <label>Last name <input id="f-lastName" data-testid="input-lastName" required /></label>
+        <label>Address <input id="f-address" data-testid="input-address" required /></label>
+        <label>City <input id="f-city" data-testid="input-city" required /></label>
+        <label>Telephone <input id="f-telephone" data-testid="input-telephone" required /></label>
+        <div class="form-actions">
+          <button type="submit" id="btn-save-owner" data-testid="btn-save-owner" class="primary">Save</button>
+          <button type="button" id="btn-cancel-owner" data-testid="btn-cancel-owner">Cancel</button>
+        </div>
+        <p id="owner-form-msg" data-testid="owner-form-msg" class="msg hidden"></p>
+      </form>
+    </section>
+
+    <!-- Owner detail -->
+    <section id="view-owner-detail" class="view hidden">
+      <button id="btn-back" data-testid="btn-back" class="link">← Back to owners</button>
+      <h1 id="owner-detail-name" data-testid="owner-detail-name"></h1>
+      <div id="owner-detail-info" data-testid="owner-detail-info" class="card"></div>
+      <div class="toolbar">
+        <h2>Pets</h2>
+        <button id="btn-add-pet" data-testid="btn-add-pet" class="primary">Add Pet</button>
+      </div>
+      <div id="owner-pets" data-testid="owner-pets"></div>
+
+      <div id="pet-form-wrap" class="hidden">
+        <h2 id="pet-form-title">Add Pet</h2>
+        <form id="pet-form" data-testid="pet-form" class="form inline">
+          <label>Name <input id="p-name" data-testid="input-pet-name" required /></label>
+          <label>Birth date <input id="p-birthDate" data-testid="input-pet-birthDate" type="date" required /></label>
+          <label>Type
+            <select id="p-type" data-testid="input-pet-type" required></select>
+          </label>
+          <div class="form-actions">
+            <button type="submit" data-testid="btn-save-pet" class="primary">Save Pet</button>
+            <button type="button" id="btn-cancel-pet">Cancel</button>
+          </div>
+          <p id="pet-form-msg" data-testid="pet-form-msg" class="msg hidden"></p>
+        </form>
+      </div>
+
+      <div id="visit-form-wrap" class="hidden">
+        <h2>Add Visit</h2>
+        <form id="visit-form" data-testid="visit-form" class="form inline">
+          <label>Pet <select id="v-pet" data-testid="input-visit-pet" required></select></label>
+          <label>Date <input id="v-date" data-testid="input-visit-date" type="date" required /></label>
+          <label>Description <input id="v-description" data-testid="input-visit-description" required /></label>
+          <div class="form-actions">
+            <button type="submit" data-testid="btn-save-visit" class="primary">Save Visit</button>
+            <button type="button" id="btn-cancel-visit">Cancel</button>
+          </div>
+          <p id="visit-form-msg" data-testid="visit-form-msg" class="msg hidden"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" data-testid="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

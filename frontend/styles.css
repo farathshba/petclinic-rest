@@ -18,6 +18,9 @@ body {
   color: var(--text);
 }
 
+#welcome-banner { background: #eef5ef; }
+#welcome-banner .banner-inner { max-width: 900px; margin: 0 auto; padding: 0.5rem 1rem; }
+
 .topbar {
   display: flex;
   align-items: center;

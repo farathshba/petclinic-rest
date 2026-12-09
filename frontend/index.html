@@ -7,15 +7,29 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="welcome-banner" data-testid="welcome-banner"></div>
+
   <header class="topbar">
     <div class="brand" data-testid="app-title">🐾 PetClinic</div>
     <nav>
       <a href="#" id="nav-owners" data-testid="nav-owners" class="nav-link active">Owners</a>
       <a href="#" id="nav-vets" data-testid="nav-vets" class="nav-link">Veterinarians</a>
+      <a href="#" id="nav-login" data-testid="nav-login" class="nav-link">Staff Login</a>
     </nav>
   </header>
 
   <main id="main" class="container">
+    <!-- Staff login -->
+    <section id="view-login" class="view hidden">
+      <h1>Staff Login</h1>
+      <form id="login-form" data-testid="login-form" class="form">
+        <label>Username <input id="l-username" data-testid="input-username" required /></label>
+        <label>Password <input id="l-password" data-testid="input-password" type="password" required /></label>
+        <button type="submit" id="btn-login" data-testid="btn-login" class="primary">Log in</button>
+        <p id="login-msg" data-testid="login-msg" class="msg hidden"></p>
+      </form>
+    </section>
+
     <!-- Owners list -->
     <section id="view-owners" class="view">
       <div class="toolbar">

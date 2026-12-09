@@ -42,6 +42,7 @@ localStorage.setItem('petclinic.apiBase', 'http://localhost:9966/petclinic/api')
 - Owner detail: pets with type and birth date, visit history
 - Add pet (type picker loaded from `/api/pettypes`), add visit
 - Veterinarians list with specialties
+- Staff login area for administrative actions
 - `data-testid` attributes on every interactive element for stable Selenium
   selectors
 - HTTP status of every write shown in messages/toasts — useful for spotting
